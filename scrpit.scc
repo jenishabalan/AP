@@ -1,0 +1,129 @@
+const products = [
+  { id: 1, name: "Wireless Noise-Cancelling Headphones", brand: "AP Audio", img: "images/headphones.jpg", price: 4999, old: 7999, rating: 4.8, stock: 120, badge: "BESTSELLER", badgeType: "" },
+  { id: 2, name: "Smart Watch Series X", brand: "AP Tech", img: "images/smartwatch.jpg", price: 6499, old: 8999, rating: 4.6, stock: 85, badge: "20% OFF", badgeType: "sale" },
+  { id: 3, name: "Mechanical Gaming Keyboard", brand: "AP Gear", img: "images/keyboard.jpg", price: 3299, old: 4499, rating: 4.7, stock: 60, badge: "NEW", badgeType: "" },
+  { id: 4, name: "Pro Camera Drone 4K", brand: "AP Fly", img: "images/drone.jpg", price: 15999, old: 19999, rating: 4.5, stock: 25, badge: "HOT", badgeType: "sale" },
+  { id: 5, name: "Minimal Leather Backpack", brand: "AP Style", img: "images/backpack.jpg", price: 2799, old: 3999, rating: 4.9, stock: 150, badge: "", badgeType: "" },
+  { id: 6, name: "4K Ultra HD Smart TV 55\"", brand: "AP Vision", img: "images/tv.jpg", price: 34999, old: 44999, rating: 4.7, stock: 30, badge: "22% OFF", badgeType: "sale" },
+  { id: 7, name: "Ergonomic Wireless Mouse", brand: "AP Gear", img: "images/mouse.jpg", price: 1499, old: 2199, rating: 4.4, stock: 200, badge: "", badgeType: "" },
+  { id: 8, name: "Portable Bluetooth Speaker", brand: "AP Audio", img: "images/speaker.jpg", price: 2299, old: 3499, rating: 4.6, stock: 95, badge: "TRENDING", badgeType: "" },
+  { id: 9, name: "Flagship Smartphone Pro 5G", brand: "AP Mobile", img: "images/phone.jpg", price: 54999, old: 69999, rating: 4.8, stock: 40, badge: "21% OFF", badgeType: "sale" },
+  { id: 10, name: "UltraSlim Notebook 14\"", brand: "AP Compute", img: "images/laptop.jpg", price: 62999, old: 79999, rating: 4.7, stock: 35, badge: "BESTSELLER", badgeType: "" },
+  { id: 11, name: "True Wireless Earbuds Pro", brand: "AP Audio", img: "images/earbuds.jpg", price: 3499, old: 5999, rating: 4.5, stock: 180, badge: "41% OFF", badgeType: "sale" },
+  { id: 12, name: "Wireless Game Controller", brand: "AP Gear", img: "images/controller.jpg", price: 4299, old: 5499, rating: 4.6, stock: 70, badge: "NEW", badgeType: "" },
+  { id: 13, name: "DSLR Camera 24MP + Lens Kit", brand: "AP Vision", img: "images/camera.jpg", price: 48999, old: 59999, rating: 4.9, stock: 20, badge: "HOT", badgeType: "sale" },
+  { id: 14, name: "Performance Running Shoes", brand: "AP Sport", img: "images/shoes.jpg", price: 3999, old: 5999, rating: 4.4, stock: 110, badge: "", badgeType: "" },
+];
+
+// ===== Budget calculation =====
+function calcBudget() {
+  const totalUnits = products.reduce((s, p) => s + p.stock, 0);
+  const inventoryCost = products.reduce((s, p) => s + p.price * p.stock, 0);   // what stock is worth at selling price
+  const retailValue = products.reduce((s, p) => s + p.old * p.stock, 0);       // value at MRP
+  const savings = retailValue - inventoryCost;
+  const avgPrice = Math.round(inventoryCost / totalUnits);
+
+  document.getElementById("bSkus").textContent = products.length;
+  document.getElementById("bUnits").textContent = totalUnits.toLocaleString("en-IN");
+  document.getElementById("bCost").textContent = inr(inventoryCost);
+  document.getElementById("bRetail").textContent = inr(retailValue);
+  document.getElementById("bSavings").textContent = inr(savings);
+  document.getElementById("bAvg").textContent = inr(avgPrice);
+}
+
+const inr = n => "₹" + n.toLocaleString("en-IN");
+const grid = document.getElementById("productGrid");
+const cart = {};
+
+// Render products
+function renderProducts(list) {
+  grid.innerHTML = list.map(p => `
+    <div class="card">
+      ${p.badge ? `<span class="badge ${p.badgeType}">${p.badge}</span>` : ""}
+      <div class="thumb"><img src="${p.img}" alt="${p.name}" loading="lazy" /></div>
+      <div class="card-body">
+        <span class="brand">${p.brand}</span>
+        <h3>${p.name}</h3>
+        <div class="stars">★★★★★ <span>(${p.rating})</span></div>
+        <div class="price-row">
+          <span class="price">${inr(p.price)}</span>
+          <span class="old">${inr(p.old)}</span>
+        </div>
+        <button class="add" data-id="${p.id}">Add to Cart</button>
+      </div>
+    </div>`).join("");
+}
+renderProducts(products);
+calcBudget();
+
+// Add to cart
+grid.addEventListener("click", e => {
+  const btn = e.target.closest(".add");
+  if (!btn) return;
+  const id = +btn.dataset.id;
+  cart[id] = (cart[id] || 0) + 1;
+  updateCart();
+  showToast();
+});
+
+function updateCart() {
+  const items = Object.entries(cart).filter(([, q]) => q > 0);
+  const count = items.reduce((s, [, q]) => s + q, 0);
+  document.getElementById("cartCount").textContent = count;
+
+  const box = document.getElementById("drawerItems");
+  if (!items.length) {
+    box.innerHTML = `<p class="empty">Your cart is empty. Start shopping! 🛒</p>`;
+  } else {
+    box.innerHTML = items.map(([id, qty]) => {
+      const p = products.find(x => x.id === +id);
+      return `
+        <div class="ci">
+          <img class="ci-img" src="${p.img}" alt="${p.name}" />
+          <div class="info"><b>${p.name}</b><small>${inr(p.price)}</small></div>
+          <div class="qty">
+            <button data-id="${id}" data-d="-1">−</button>
+            <span>${qty}</span>
+            <button data-id="${id}" data-d="1">+</button>
+          </div>
+        </div>`;
+    }).join("");
+  }
+
+  const total = items.reduce((s, [id, qty]) => s + products.find(x => x.id === +id).price * qty, 0);
+  document.getElementById("cartTotal").textContent = inr(total);
+}
+
+document.getElementById("drawerItems").addEventListener("click", e => {
+  const b = e.target.closest(".qty button");
+  if (!b) return;
+  const id = +b.dataset.id;
+  cart[id] = Math.max(0, cart[id] + +b.dataset.d);
+  updateCart();
+});
+
+// Drawer
+const drawer = document.getElementById("drawer");
+const overlay = document.getElementById("overlay");
+const openCart = () => { drawer.classList.add("open"); overlay.classList.add("open"); };
+const closeCart = () => { drawer.classList.remove("open"); overlay.classList.remove("open"); };
+document.getElementById("cartBtn").onclick = openCart;
+document.getElementById("closeCart").onclick = closeCart;
+overlay.onclick = closeCart;
+
+// Search
+document.getElementById("searchInput").addEventListener("input", e => {
+  const q = e.target.value.toLowerCase();
+  renderProducts(products.filter(p =>
+    p.name.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q)
+  ));
+});
+
+// Toast
+let toastTimer;
+function showToast() {
+  const t = document.getElementById("toast");
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 1600);
+}
