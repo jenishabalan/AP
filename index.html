@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AP — Dark Store</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ===== Header ===== -->
+<header>
+  <div class="container nav">
+    <a href="#" class="logo"><span>AP</span> STORE</a>
+
+    <nav class="nav-links">
+      <a href="#products">Home</a>
+      <a href="#products">Shop</a>
+      <a href="#categories">Categories</a>
+      <a href="#deals">Deals</a>
+    </nav>
+
+    <div class="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#93a0b5" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="text" id="searchInput" placeholder="Search products, brands and more..." />
+    </div>
+
+    <div class="nav-actions">
+      <button class="icon-btn" title="Account">👤 Account</button>
+      <button class="icon-btn" id="cartBtn">🛒 Cart <span class="cart-count" id="cartCount">0</span></button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- ===== Hero ===== -->
+  <div class="hero">
+    <div>
+      <h1>Dark mode. <em>Bright deals.</em><br>Welcome to AP Store.</h1>
+      <p>Premium electronics, fashion and home essentials — all in one sleek dark storefront. Free shipping on orders over ₹999.</p>
+      <a href="#products" class="btn">Shop Now</a>
+      <a href="#deals" class="btn ghost">View Deals</a>
+
+      <div class="hero-stats">
+        <div><b>12K+</b><span>Products</span></div>
+        <div><b>4.8★</b><span>Avg. Rating</span></div>
+        <div><b>24/7</b><span>Support</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Categories ===== -->
+  <section id="categories">
+    <div class="section-head">
+      <h2>Shop by Category</h2>
+      <a href="#products">All categories →</a>
+    </div>
+    <div class="categories">
+      <div class="cat"><div class="emoji">📱</div><b>Electronics</b><small>2,340 items</small></div>
+      <div class="cat"><div class="emoji">👕</div><b>Fashion</b><small>5,120 items</small></div>
+      <div class="cat"><div class="emoji">🏠</div><b>Home &amp; Living</b><small>1,780 items</small></div>
+      <div class="cat"><div class="emoji">🎮</div><b>Gaming</b><small>940 items</small></div>
+      <div class="cat"><div class="emoji">⌚</div><b>Wearables</b><small>610 items</small></div>
+    </div>
+  </section>
+
+  <!-- ===== Products ===== -->
+  <section id="products">
+    <div class="section-head">
+      <h2>Featured Products</h2>
+      <a href="#">View all →</a>
+    </div>
+    <div class="grid" id="productGrid"><!-- rendered by JS --></div>
+  </section>
+
+  <!-- ===== Budget ===== -->
+  <section id="budget">
+    <div class="section-head">
+      <h2>💰 Store Budget Overview</h2>
+      <a href="#">Auto-calculated live →</a>
+    </div>
+    <div class="budget-grid">
+      <div class="b-card">
+        <span class="b-label">Total Products</span>
+        <b class="b-value" id="bSkus">0</b>
+        <small>unique SKUs</small>
+      </div>
+      <div class="b-card">
+        <span class="b-label">Units in Stock</span>
+        <b class="b-value" id="bUnits">0</b>
+        <small>total inventory</small>
+      </div>
+      <div class="b-card highlight">
+        <span class="b-label">Inventory Budget</span>
+        <b class="b-value" id="bCost">₹0</b>
+        <small>stock value at selling price</small>
+      </div>
+      <div class="b-card">
+        <span class="b-label">Retail Value (MRP)</span>
+        <b class="b-value" id="bRetail">₹0</b>
+        <small>value at maximum price</small>
+      </div>
+      <div class="b-card">
+        <span class="b-label">Customer Savings</span>
+        <b class="b-value green" id="bSavings">₹0</b>
+        <small>total discount vs MRP</small>
+      </div>
+      <div class="b-card">
+        <span class="b-label">Avg. Product Price</span>
+        <b class="b-value" id="bAvg">₹0</b>
+        <small>per unit</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Deal banner ===== -->
+  <section id="deals">
+    <div class="banner">
+      <div>
+        <h2>Festive Sale is LIVE 🔥</h2>
+        <p>Get extra <span class="code">AP20</span> off on your first order — limited time only.</p>
+      </div>
+      <a href="#products" class="btn">Grab the Deal</a>
+    </div>
+  </section>
+
+</div>
+
+<!-- ===== Footer ===== -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <a href="#" class="logo"><span>AP</span> STORE</a>
+        <p style="margin-top:14px;">Your favourite dark-mode destination for electronics, fashion and everything in between. Shop fast, ship faster.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#">New Arrivals</a></li>
+          <li><a href="#">Best Sellers</a></li>
+          <li><a href="#">Deals</a></li>
+          <li><a href="#">Gift Cards</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <ul>
+          <li><a href="#">Track Order</a></li>
+          <li><a href="#">Shipping</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About AP</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>© 2026 AP Store. All rights reserved.</span>
+      <span>Made with dark pixels 🌙</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== Cart drawer ===== -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h3>Your Cart</h3>
+    <button class="close" id="closeCart">×</button>
+  </div>
+  <div class="drawer-items" id="drawerItems">
+    <p class="empty">Your cart is empty. Start shopping! 🛒</p>
+  </div>
+  <div class="drawer-foot">
+    <div class="total"><span>Total</span><span id="cartTotal">₹0</span></div>
+    <button class="btn checkout">Proceed to Checkout</button>
+  </div>
+</aside>
+
+<div class="toast" id="toast">Added to cart ✓</div>
+
+<script src="script.js"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6b3e7c53827cc07',t:'MTc5NzQ4OTMwMQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6b3e7c53827cc07',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
